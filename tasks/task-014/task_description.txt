@@ -1,0 +1,28 @@
+task_description: |
+  task-014
+  Implement Settings Inheritance (Cascading Configuration).
+
+Requirements:
+  - Implement GET /api/tasks/:id/settings.
+  - Logic:
+    - Retrieve the Task and its associated Project.
+    - Merge settings: Project Settings (Base) -> Task Settings (Override).
+    - If a setting exists in both, Task wins.
+    - If a setting exists only in Project, use Project value.
+    - If a setting exists only in Task, use Task value.
+  - Structure:
+    - Project: { id, settings: { theme: 'light', notifications: true } }
+    - Task: { id, projectId, settings: { theme: 'dark' } }
+    - Result: { theme: 'dark', notifications: true }
+
+Success Criteria:
+  - Correctly merges objects.
+  - Deep merge not strictly required (shallow merge of top keys sufficient for this task level).
+  - Returns 404 if task or project not found.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Logic
+tags: [node, express, configuration, inheritance]
+parser_name: jest
