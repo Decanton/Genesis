@@ -1,0 +1,28 @@
+task_description: |
+  task-001
+  Implement a robust task creation endpoint with strict validation and normalization.
+
+Requirements:
+  - Implement POST /api/tasks to create a new task.
+  - Payload must include: title (string), description (string), priority (1-5), tags (array), and optional subtasks.
+  - Use Joi for validation:
+    - Title: min 3 chars, max 100, required.
+    - Priority: integer between 1 and 5.
+    - DueDate: must be a valid ISO date in the future.
+  - Normalization:
+    - Tags must be lowercased and deduped.
+    - Strings should be trimmed.
+  - Return 201 with the created task object (including generated ID and createdAt).
+  - Return 400 for any validation failure with specific error messages.
+
+Success Criteria:
+  - Valid tasks are stored in memory and returned.
+  - Invalid inputs (past dates, bad priorities, missing titles) are rejected.
+  - Tags are normalized (e.g., ["URGENT", "Urgent"] becomes ["urgent"]).
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Feature
+tags: [node, express, joi, validation]
+parser_name: jest
