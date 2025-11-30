@@ -1,0 +1,29 @@
+task_description: |
+  task-011
+  Implement Notification Preferences and a Digest Builder logic.
+
+Requirements:
+  - Implement POST /api/notifications/preferences to save user settings:
+    - channels: [email, sms, push]
+    - quietHours: { start: "HH:MM", end: "HH:MM" } (24h format)
+    - digestMode: boolean
+  - Implement POST /api/notifications/preview-digest:
+    - Input: Array of raw notification events + User ID.
+    - Logic:
+      - If 'digestMode' is false, return events as is (immediate).
+      - If 'digestMode' is true, group events by type.
+      - If event time falls within 'quietHours', mark as 'queued'.
+  - Validation: Ensure quietHours start/end are valid time strings.
+
+Success Criteria:
+  - Preferences are saved per user.
+  - Quiet hours logic correctly identifies if a time is "quiet".
+  - Digest builder aggregates multiple "like" notifications (e.g., "5 new comments").
+  - Invalid time formats are rejected.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Logic
+tags: [node, express, notifications, logic]
+parser_name: jest
