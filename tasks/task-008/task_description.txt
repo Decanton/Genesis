@@ -1,0 +1,29 @@
+task_description: |
+  task-008
+  Implement a Bulk Task Import endpoint with partial success handling.
+
+Requirements:
+  - Implement POST /api/tasks/bulk.
+  - Accepts a JSON array of task objects.
+  - Validates each task individually (Title required, Priority 1-5).
+  - Logic:
+    - If input is not an array: Return 400.
+    - If array is empty: Return 400.
+    - Process every item. Do NOT stop on the first error.
+    - Create valid tasks in the DB.
+    - Track errors for invalid tasks.
+  - Response (207 Multi-Status or 200 OK):
+    - Summary counts (total, created, failed).
+    - Detailed results array preserving the order of the input.
+
+Success Criteria:
+  - Valid tasks are created.
+  - Invalid tasks are reported with specific errors.
+  - Returns structured report: { created: X, failed: Y, results: [...] }
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Data Processing
+tags: [node, express, bulk-import, validation]
+parser_name: jest

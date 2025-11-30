@@ -1,0 +1,8 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    image: puzzle/genesis:latest
+    environment:
+      - TASK_ID=${TASK_ID}
+    working_dir: /app
