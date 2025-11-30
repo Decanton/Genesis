@@ -1,0 +1,28 @@
+task_description: |
+  task-018
+  Implement Attachment Metadata Management.
+
+Requirements:
+  - Implement POST /api/attachments:
+    - Receives file metadata: { taskId, fileName, fileSize (bytes), mimeType, checksum }.
+    - Validates:
+      - Task must exist.
+      - File size must be <= 10MB (10485760 bytes).
+      - Allowed Mime Types: 'image/png', 'image/jpeg', 'application/pdf'.
+    - Deduplication: If a file with the same 'checksum' already exists for this task, return 409 Conflict.
+  - Implement DELETE /api/attachments/:id:
+    - Removes the metadata entry.
+  - Storage: Store attachments in an in-memory collection linked to the task.
+
+Success Criteria:
+  - Valid metadata is stored.
+  - Oversized files are rejected.
+  - Invalid file types are rejected.
+  - Duplicate files (by checksum) on the same task are prevented.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Data Management
+tags: [node, express, validation, file-metadata]
+parser_name: jest
