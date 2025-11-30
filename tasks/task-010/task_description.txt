@@ -1,0 +1,31 @@
+task_description: |
+  task-010
+  Implement a Tag Statistics Aggregation endpoint.
+
+Requirements:
+  - Implement GET /api/tags/stats.
+  - Logic:
+    - Iterate through all tasks in the database.
+    - Collect all tags.
+    - Calculate the frequency (count) of each tag.
+    - Return an array of objects: { tag: "name", count: N }.
+    - Sort the result by 'count' in descending order (most popular first).
+    - If counts are tied, sort alphabetically by tag name.
+  - Response Format:
+    {
+      totalTags: Number,
+      stats: [ { tag: "urgent", count: 5 }, ... ]
+    }
+
+Success Criteria:
+  - Correctly counts duplicates across multiple tasks.
+  - Sorting respects Frequency DESC, then Alphabetical ASC.
+  - Handles tasks with no tags correctly.
+  - Returns empty list if no tasks exist.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Analytics
+tags: [node, express, data-aggregation, sorting]
+parser_name: jest
