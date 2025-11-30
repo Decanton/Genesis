@@ -1,0 +1,28 @@
+task_description: |
+  task-003
+  Implement Role-Based Access Control (RBAC) and User Ownership for tasks.
+
+Requirements:
+  - Create an authentication middleware that reads user info from headers (for simulation):
+    - x-user-id: The ID of the current user.
+    - x-role: The role of the user (user|admin). Default is 'user'.
+  - Protect PUT /api/tasks/:id and DELETE /api/tasks/:id.
+  - Logic:
+    - If user is not authenticated (no header) -> Return 401.
+    - If user is 'admin' -> Allow operation.
+    - If user is 'user' -> Allow ONLY if they own the task (task.userId === user.id).
+    - If user tries to modify someone else's task -> Return 403.
+    - If task does not exist -> Return 404.
+
+Success Criteria:
+  - Unauthorized requests are rejected.
+  - Owners can modify their own tasks.
+  - Users cannot modify others' tasks.
+  - Admins can modify any task.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Security
+tags: [node, express, security, rbac]
+parser_name: jest
