@@ -1,0 +1,30 @@
+task_description: |
+  task-012
+  Implement Comment Threading with Soft Deletion and Role-Based Visibility.
+
+Requirements:
+  - Implement POST /api/comments:
+    - Create a comment linked to a 'taskId'.
+    - Optional 'parentId' to support nesting (replies).
+  - Implement DELETE /api/comments/:id:
+    - Soft delete only (set 'isDeleted' to true).
+    - Do NOT remove from database.
+  - Implement GET /api/comments?taskId=X:
+    - Retrieve all comments for a task.
+    - Logic for 'isDeleted' comments:
+      - If requester is 'admin': Return original text + isDeleted: true.
+      - If requester is 'user' (or anon): Replace text with "[This comment has been deleted]".
+  - Headers: User role is passed via 'x-role' (user|admin).
+
+Success Criteria:
+  - Comments persist parent/child relationship.
+  - Soft deleted comments are masked for normal users.
+  - Admins can still read soft deleted content (for moderation).
+  - Real deletion never happens.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Data Privacy
+tags: [node, express, soft-delete, rbac]
+parser_name: jest
