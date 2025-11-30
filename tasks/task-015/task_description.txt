@@ -1,0 +1,33 @@
+task_description: |
+  task-015
+  Implement an Audit Logging System.
+
+Requirements:
+  - Create a mechanism to log user actions with:
+    - userId (from header)
+    - action (string)
+    - metadata (object)
+    - timestamp
+    - ipAddress
+  - Implement POST /api/sensitive-action:
+    - Simulates a critical operation (e.g., "Change Password").
+    - Must automatically create an audit log entry.
+  - Implement GET /api/audit:
+    - Retrieve logs.
+    - Support filtering by 'userId' and 'action'.
+  - Logic:
+    - Logs are immutable (append-only).
+    - Timestamp must be generated server-side.
+
+Success Criteria:
+  - Performing the action results in a stored log entry.
+  - The GET endpoint retrieves the correct logs.
+  - Filtering works (e.g., get logs only for 'user_1').
+  - Metadata is correctly stored.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Security
+tags: [node, express, audit, logging]
+parser_name: jest
