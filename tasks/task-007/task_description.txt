@@ -1,0 +1,25 @@
+task_description: |
+  task-007
+  Implement a Centralized Error Handling architecture.
+
+Requirements:
+  - Create a custom 'AppError' class that extends the built-in Error class.
+    - Properties: statusCode, status (fail/error), isOperational (true).
+  - Create a 'catchAsync' utility to wrap async controllers (replacing try/catch blocks).
+  - Create a Global Error Middleware that:
+    - Catches all errors sent via next(err).
+    - Returns a standardized JSON response: { status, message, stack (if dev) }.
+  - Handle 404 Not Found for undefined routes using app.all('*').
+
+Success Criteria:
+  - Operational errors (e.g., "User not found") return specified status codes (e.g., 404).
+  - Programming errors (bugs) default to 500 Internal Server Error.
+  - Undefined routes return 404 immediately.
+  - No try/catch blocks needed in controllers.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Architecture
+tags: [node, express, error-handling, middleware]
+parser_name: jest
