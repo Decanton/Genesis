@@ -1,0 +1,28 @@
+task_description: |
+  task-009
+  Implement a Recurring Task Scheduler Logic (Pure Function).
+
+Requirements:
+  - Implement POST /api/tasks/preview-recurrence.
+  - Accepts payload: { startDate: ISOString, frequency: 'daily'|'weekly', count: Number, skipWeekends: Boolean }.
+  - Returns: { dates: [ISOString, ...] }
+  - Logic:
+    - Generate 'count' number of dates starting from 'startDate'.
+    - If 'frequency' is 'daily': Add 1 day.
+    - If 'frequency' is 'weekly': Add 7 days.
+    - If 'skipWeekends' is true:
+      - If a generated date falls on Saturday, move it to Monday.
+      - If it falls on Sunday, move it to Monday.
+      - Ensure the sequence remains correct (e.g., Friday -> Monday).
+
+Success Criteria:
+  - Correctly calculates dates across month/year boundaries.
+  - Skips weekends correctly when flag is true.
+  - Validates inputs (invalid frequency returns 400).
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Algorithms
+tags: [node, express, date-logic, algorithms]
+parser_name: jest
