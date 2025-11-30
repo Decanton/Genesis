@@ -1,0 +1,28 @@
+task_description: |
+  task-020
+  Implement Visibility Scopes (Private vs Team vs Public).
+
+Requirements:
+  - Implement GET /api/tasks (Visibility Filter).
+  - Tasks have:
+    - userId (Owner)
+    - teamId (Owner's team)
+    - visibility: 'private' | 'team' | 'public'
+  - Requester sends headers: 'x-user-id' and 'x-team-id'.
+  - Logic:
+    - User ALWAYS sees their own tasks (regardless of visibility).
+    - User sees 'public' tasks from ANYONE.
+    - User sees 'team' tasks ONLY if they share the same 'teamId'.
+    - User NEVER sees 'private' tasks of others.
+
+Success Criteria:
+  - Private tasks are hidden from teammates and strangers.
+  - Team tasks are visible to teammates but hidden from strangers.
+  - Public tasks are visible to everyone.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Security
+tags: [node, express, authorization, sharing]
+parser_name: jest
