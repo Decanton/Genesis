@@ -1,0 +1,25 @@
+task_description: |
+  task-002
+  Implement advanced search, filtering, sorting, and pagination for tasks.
+
+Requirements:
+  - Implement GET /api/tasks.
+  - Support Query Parameters:
+    - filtering: ?priority=X, ?status=todo|done
+    - search: ?q=keyword (matches title or description, case-insensitive)
+    - sorting: ?sortBy=field&sortDir=asc|desc (default: createdAt desc)
+    - pagination: ?page=1&limit=10 (default: page 1, limit 10)
+  - Response format: { data: [...], meta: { total, page, totalPages } }
+
+Success Criteria:
+  - Filters work effectively combined or alone.
+  - Pagination correctly slices the data.
+  - Search finds substrings in title or description.
+  - Metadata in response allows frontend pagination.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Feature
+tags: [node, express, search, pagination]
+parser_name: jest
