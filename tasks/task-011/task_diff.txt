@@ -1,0 +1,22 @@
+diff --git a/src/backend/app.js b/src/backend/app.js
+index a119e41..6ca585c 100644
+--- a/src/backend/app.js
++++ b/src/backend/app.js
+@@ -1,12 +1,17 @@
+ const express = require('express');
+ const cors = require('cors');
+ const db = require('../../config/database');
++const statsRoutes = require('./routes/statsRoutes');
++const notificationRoutes = require('./routes/notificationRoutes');
+ 
+ const app = express();
+ 
+ app.use(cors());
+ app.use(express.json());
+ 
++app.use('/api/tags', statsRoutes);
++app.use('/api/notifications', notificationRoutes);
++
+ // Health Check
+ app.get('/health', (req, res) => {
+   res.status(200).json({ status: 'ok', timestamp: new Date() });
