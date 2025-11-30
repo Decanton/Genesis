@@ -1,0 +1,23 @@
+task_description: |
+  task-004
+  Implement Optimistic Concurrency Control (OCC) to prevent lost updates.
+
+Requirements:
+  - All tasks must track a 'version' number (integer), starting at 1.
+  - The PUT /api/tasks/:id endpoint must enforce version checks:
+    - Request body MUST include the 'version' field matching the current DB version.
+    - If version matches: Update the task, increment version by 1, and return 200.
+    - If version does not match (stale): Return 409 Conflict.
+    - If version is missing from request: Return 400 Bad Request.
+
+Success Criteria:
+  - Sequential updates succeed and increment version (1 -> 2 -> 3).
+  - Stale updates (using an old version number) are rejected.
+  - Clients are forced to read the latest version before writing.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Data Consistency
+tags: [node, express, concurrency, occ]
+parser_name: jest
