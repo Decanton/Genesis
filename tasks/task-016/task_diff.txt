@@ -1,0 +1,38 @@
+diff --git a/config/database.js b/config/database.js
+index 41f1cfc..091024a 100644
+--- a/config/database.js
++++ b/config/database.js
+@@ -1,5 +1,4 @@
+-// Simulating an in-memory database for the strict puzzle requirements
+-// (Since we can't spin up external DBs in the puzzle environment easily)
++// In-memory database configuration for Genesis application
+ const db = {
+   users: [],
+   tasks: [],
+@@ -11,4 +10,4 @@ const db = {
+   }
+ };
+ 
+-module.exports = db;
++module.exports = db;
+\ No newline at end of file
+diff --git a/src/backend/app.js b/src/backend/app.js
+index a119e41..b2b5c8b 100644
+--- a/src/backend/app.js
++++ b/src/backend/app.js
+@@ -1,12 +1,15 @@
+ const express = require('express');
+ const cors = require('cors');
+ const db = require('../../config/database');
++const featureRoutes = require('./routes/featureRoutes');
+ 
+ const app = express();
+ 
+ app.use(cors());
+ app.use(express.json());
+ 
++app.use('/api/features', featureRoutes);
++
+ // Health Check
+ app.get('/health', (req, res) => {
+   res.status(200).json({ status: 'ok', timestamp: new Date() });
