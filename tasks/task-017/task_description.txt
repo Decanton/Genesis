@@ -1,0 +1,31 @@
+task_description: |
+  task-017
+  Implement a Focus Session Timer with Pause/Resume logic.
+
+Requirements:
+  - Implement endpoints to manage a focus session for a user:
+    - POST /api/focus/start
+    - POST /api/focus/pause
+    - POST /api/focus/resume
+    - POST /api/focus/stop
+  - Logic:
+    - 'start': Initializes a session. Status -> 'active'.
+    - 'pause': Stops the clock. Status -> 'paused'. Adds elapsed time to total.
+    - 'resume': Restarts the clock. Status -> 'active'.
+    - 'stop': Finalizes session. Returns total productive duration in seconds (excluding pause times).
+  - Constraints:
+    - Cannot pause if already paused.
+    - Cannot resume if already active.
+    - Cannot start if already running.
+
+Success Criteria:
+  - Calculates duration correctly for a simple start->stop flow.
+  - Calculates duration correctly for start->pause->resume->stop flow.
+  - Rejects invalid state transitions (e.g., resume when active).
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Logic
+tags: [node, express, time-calculation, state-machine]
+parser_name: jest
