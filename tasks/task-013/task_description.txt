@@ -1,0 +1,29 @@
+task_description: |
+  task-013
+  Implement a Weighted Search Ranking Algorithm.
+
+Requirements:
+  - Implement GET /api/search?q=keyword.
+  - Logic:
+    - Find all tasks matching the keyword (case-insensitive) in 'title' or 'description'.
+    - Calculate a 'relevanceScore' for each match:
+      - Title match: +20 points.
+      - Description match: +10 points.
+      - Priority bonus: +(priority * 5) points.
+      - Recency bonus: +5 points if created within the last 24 hours.
+    - Return results sorted by 'relevanceScore' descending.
+  - Response:
+    - Array of tasks with their calculated 'score' attached.
+
+Success Criteria:
+  - Exact title matches rank higher than description matches.
+  - High priority tasks rank higher than low priority (given equal text match).
+  - New tasks rank higher than old tasks (given equal other factors).
+  - Returns empty array if no matches found.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Algorithms
+tags: [node, express, search, algorithm]
+parser_name: jest
