@@ -1,0 +1,25 @@
+task_description: |
+  task-005
+  Implement a custom Rate Limiting Middleware to protect API resources.
+
+Requirements:
+  - Create a middleware that limits requests based on 'x-user-id'.
+  - Limit: 5 requests per 1 minute window per user.
+  - If no 'x-user-id' is present, limit based on IP address.
+  - Headers: Response must include 'X-RateLimit-Limit' (5) and 'X-RateLimit-Remaining'.
+  - If limit exceeded:
+    - Return 429 Too Many Requests.
+    - JSON body: { error: "Too many requests, please try again later." }
+
+Success Criteria:
+  - First 5 requests succeed.
+  - 6th request is blocked with 429.
+  - Different users have independent counters.
+  - Headers correctly reflect remaining requests.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Security
+tags: [node, express, middleware, security, rate-limit]
+parser_name: jest
