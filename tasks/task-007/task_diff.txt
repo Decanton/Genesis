@@ -1,0 +1,39 @@
+diff --git a/src/backend/app.js b/src/backend/app.js
+index a119e41..6a9ae7a 100644
+--- a/src/backend/app.js
++++ b/src/backend/app.js
+@@ -1,12 +1,18 @@
+ const express = require('express');
+ const cors = require('cors');
+ const db = require('../../config/database');
++const errorRoutes = require('./routes/errorRoutes'); // <--- Import test routes
++const globalErrorHandler = require('./middleware/errorHandler'); // <--- Import Middleware
++const AppError = require('./utils/appError'); // <--- Import Error Class
+ 
+ const app = express();
+ 
+ app.use(cors());
+ app.use(express.json());
+ 
++app.use('/api/errors', errorRoutes); 
++
++
+ // Health Check
+ app.get('/health', (req, res) => {
+   res.status(200).json({ status: 'ok', timestamp: new Date() });
+@@ -22,5 +28,15 @@ app.post('/test/reset', (req, res) => {
+   }
+ });
+ 
++// --- NEW LOGIC START ---
++
++// 1. Handle Unhandled Routes (404)
++app.all('*', (req, res, next) => {
++  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
++});
++
++// 2. Global Error Handler
++app.use(globalErrorHandler);
++
+ // Export a factory function or the app directly
+ module.exports = { app, db };
