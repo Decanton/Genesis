@@ -1,0 +1,20 @@
+diff --git a/src/backend/app.js b/src/backend/app.js
+index a119e41..982e7e6 100644
+--- a/src/backend/app.js
++++ b/src/backend/app.js
+@@ -1,12 +1,15 @@
+ const express = require('express');
+ const cors = require('cors');
+ const db = require('../../config/database');
++const focusRoutes = require('./routes/focusRoutes');
+ 
+ const app = express();
+ 
+ app.use(cors());
+ app.use(express.json());
+ 
++app.use('/api/focus', focusRoutes);
++
+ // Health Check
+ app.get('/health', (req, res) => {
+   res.status(200).json({ status: 'ok', timestamp: new Date() });
