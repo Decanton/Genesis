@@ -1,0 +1,33 @@
+{
+  "name": "genesis-project",
+  "version": "1.0.0",
+  "description": "Team Productivity Platform for Project Puzzle",
+  "scripts": {
+    "start": "node src/backend/server.js",
+    "dev:server": "node src/backend/server.js",
+    "test": "jest",
+    "test:task": "node run_tests.sh"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "uuid": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "joi": "^17.13.0",
+    "winston": "^3.10.0",
+    "node-cache": "^5.1.2",
+    "axios": "^1.7.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.24.0",
+    "@babel/preset-react": "^7.24.0",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}
