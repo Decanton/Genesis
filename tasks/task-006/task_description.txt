@@ -1,0 +1,29 @@
+task_description: |
+  task-006
+  Implement a Caching Layer for a high-latency Analytics endpoint.
+
+Requirements:
+  - Create a 'node-cache' singleton instance.
+  - Implement GET /api/analytics/stats:
+    - Simulates a slow operation (e.g., aggregating task stats).
+    - Caches the result for 10 seconds (TTL).
+    - Returns header 'X-Cache: HIT' or 'X-Cache: MISS'.
+  - Implement POST /api/tasks (Simplified):
+    - When a new task is created, the analytics cache MUST be invalidated (cleared).
+  - Logic:
+    - If cache exists -> Return cached data immediately.
+    - If cache missing -> Compute, Store in Cache, Return data.
+    - If new task created -> Delete cache key.
+
+Success Criteria:
+  - First request is a MISS.
+  - Second request is a HIT and returns identical data.
+  - POST /api/tasks resets the cache (next GET is a MISS).
+  - Cache expires automatically after TTL.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: Performance
+tags: [node, express, caching, node-cache]
+parser_name: jest
