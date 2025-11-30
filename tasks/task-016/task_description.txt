@@ -1,0 +1,28 @@
+task_description: |
+  task-016
+  Implement a Feature Flag Middleware for gradual rollouts.
+
+Requirements:
+  - Create a configuration store for feature flags.
+  - Implement a middleware 'checkFeature(flagName)' that:
+    - Checks if the flag is enabled globally.
+    - If disabled globally, check if the current 'x-user-id' is in an 'allowedUsers' list.
+    - If enabled (globally or for user): Call next().
+    - If disabled: Return 403 Forbidden with error "Feature disabled".
+  - Feature Flags to implement:
+    - 'beta_dashboard': Enabled: false, Allowed: ['u_beta']
+    - 'dark_mode': Enabled: true
+    - 'deprecated_api': Enabled: false
+
+Success Criteria:
+  - Global flags allow all users.
+  - Disabled flags block standard users.
+  - User-specific overrides allow access to disabled flags.
+  - Unknown flags default to disabled.
+
+author_name: Dickens Owuor
+author_email: owuordickens0001@gmail.com
+difficulty: medium
+category: DevOps
+tags: [node, express, feature-flags, middleware]
+parser_name: jest
